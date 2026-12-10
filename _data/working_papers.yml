@@ -2,7 +2,7 @@
   coauthors:
     - "Leonardo Cherici"
   status: "Working paper"
-  abstract: "Does linguistic diversity within teams impair coordination and performance? To answer this question we build a panel dataset including all football teams from Europe’s major Leagues (Serie A, La Liga, the Premier League, and the Bundesliga) covering all seasons between 2017/18 and 2023/24. For each team in each match, we compute an index of linguistic diversity based on the DICL dataset, allowing variation within the same team within the same season. We show that teams with a higher level of linguistic diversity perform worse both in terms of points and expected goals (XG). Our results suggest that this negative association grows in the second half of the season, a pattern consistent with teams experiencing greater pressures to comply with the season’s goals. Addressing linguistic coordination within the same team might improve coordination and, as a consequence, on-pitch performance."
+  abstract: "In Europe's four major football leagues, teams fielding more linguistically diverse line-ups earn fewer points and lower expected goals, especially in the second half of the season."
   paper_url: "https://ssrn.com/abstract=7804800"
   doi_url: "https://doi.org/10.2139/ssrn.7804800"
   page: "/papers/lost-in-translation/"
