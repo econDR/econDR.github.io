@@ -23,10 +23,16 @@ nav_order: 5
 Since <b>Fall 2021</b>  
 <a href="https://dipartimenti.unicatt.it/diseis-dipartimento-di-economia-internazionale-delle-istituzioni-e-dello-sviluppo-diseis-eventi">Work in Progress Seminar in Political Economy (WIP)</a> at DISEIS and DEF, Università Cattolica del Sacro Cuore, Milano. Joint with Davide Cipullo, Tommaso Colussi and Federico Trombetta.<br>
 
+<b>2025</b><br>
+
+<div class="seminar-entry">
+  <a href="/assets/pdf/2nd_UniCatt_PE_workshop.pdf">2nd UniCatt Political Economy Workshop</a> (program and call for papers) at DISEIS and DEF, Università Cattolica del Sacro Cuore, Milano, 18 December 2025. Joint with Davide Cipullo, Luca Colombo, Tommaso Colussi, Mario Maggioni and Federico Trombetta.
+</div>
+
 <b>2023</b><br>
 
 <div class="seminar-entry">
-  <a href="https://dipartimenti.unicatt.it/economia-finanza-notizie-first-unicatt-political-economy-workshop">1st UniCatt Political Economy Workshop</a> at DISEIS and DEF, Università Cattolica del Sacro Cuore, Milano. Joint with Davide Cipullo, Tommaso Colussi and Federico Trombetta.
+  <a href="/assets/pdf/1st_UniCatt_PE_workshop.pdf">1st UniCatt Political Economy Workshop</a> (program and call for papers) at DISEIS and DEF, Università Cattolica del Sacro Cuore, Milano, 20 December 2023. Joint with Davide Cipullo, Tommaso Colussi and Federico Trombetta.
 </div>
 <div class="seminar-entry">
   <a href="https://www.siepweb.it/siep/wp/it/xxxv-conferenza-siep-2023/call-for-papers/">XXXV Conference SIEP 2023</a>, at Università degli Studi di Verona. Member of Scientific Committee.
