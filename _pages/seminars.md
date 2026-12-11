@@ -12,7 +12,7 @@ nav_order: 5
     font-weight: bold;
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
-    color: #333;
+    color: var(--global-text-color);
   }
   .seminar-entry {
     margin-bottom: 0.5rem; /* Adds extra vertical spacing */

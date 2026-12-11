@@ -12,7 +12,7 @@ nav_order: 6
     font-weight: bold;
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
-    color: #333;
+    color: var(--global-text-color);
   }
   .teaching-entry {
     margin-bottom: 0.5rem; /* Adds extra vertical spacing */

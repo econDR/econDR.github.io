@@ -29,12 +29,22 @@ $grey-color-light: color.adjust($grey-color, $lightness: 40%);
 $grey-color-dark: #1c1c1d;
 $grey-900: #212529;
 
+// Readable theme palette (WCAG AA contrast, checked against the page backgrounds)
+// Light theme: near-black text, slate grey for secondary text, deep petrol accent
+$text-color-light-theme: #1f2328; // 15.8:1 on white
+$muted-color-light-theme: #5c6670; // 5.9:1 on white
+$petrol-color: #1f6f8b; // 5.7:1 on white (replaces the fuchsia accent)
+// Dark theme: soft white text, light grey for secondary text, teal accent
+$text-color-dark-theme: #e6e6e6; // 13.6:1 on #1c1c1d
+$muted-color-dark-theme: #a9b0b8; // 7.8:1 on #1c1c1d
+$teal-color: #33a6c8; // same hue as the original teal, 6.0:1 on #1c1c1d
+
 $white-color: #ffffff !default;
 $black-color: #000000 !default;
 
 // Theme colors
 
-$code-bg-color-light: rgba($purple-color, 0.05);
+$code-bg-color-light: rgba($petrol-color, 0.06);
 $code-bg-color-dark: #2c3237 !default;
 
 // Font awesome location
