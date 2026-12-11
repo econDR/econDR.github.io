@@ -17,10 +17,10 @@ nav_order: 4
   }
 
   .wip-item {
-    border: 1px solid #dcdcdc;
+    border: 1px solid var(--global-box-border-color);
     border-radius: 8px;
     padding: 1rem 1.1rem;
-    background: #fafafa;
+    background: var(--global-box-bg-color);
   }
 
   .wip-title {
@@ -30,7 +30,7 @@ nav_order: 4
   }
 
   .wip-meta {
-    color: #5f6368;
+    color: var(--global-text-color-light);
     font-size: 0.95rem;
     margin-bottom: 0.45rem;
   }
