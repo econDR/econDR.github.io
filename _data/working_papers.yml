@@ -1,3 +1,12 @@
+- title: "Lost in Translation? Linguistic Diversity and Performance in European Professional Football"
+  coauthors:
+    - "Leonardo Cherici"
+  status: "Working paper"
+  abstract: "In Europe's four major football leagues, teams fielding more linguistically diverse line-ups earn fewer points and lower expected goals, especially in the second half of the season."
+  paper_url: "https://ssrn.com/abstract=7804800"
+  doi_url: "https://doi.org/10.2139/ssrn.7804800"
+  page: "/papers/lost-in-translation/"
+
 - title: "A Taste Of Freedom?"
   subtitle: "Commercial Reform and the Containment of Contention in China's Free Trade Zones"
   status: "Work in progress"
@@ -18,7 +27,7 @@
   coauthors:
     - "Federico Trombetta"
   status: "Work in progress"
-  abstract: "Did Benedictine control of land generate local conflict in medieval England? We build a manor-level panel from the Domesday Book of 1086, covering more than 18,000 manors, of which about 7.3 percent were held by Benedictine monasteries as Tenants-in-Chief. We link each manor to geocoded events from the Historical Conflict Event Dataset for 1300–1700, and exploit the Dissolution of the Monasteries (1536–38) in a difference-in-differences design. After the Dissolution, conflict within 5 km of Benedictine manors fell relative to secular manors. The decline is stronger in high-value and fortified Benedictine manors; a placebo on non-Benedictine ecclesiastical manors shows no comparable effect."
+  abstract: "After the Dissolution of the Monasteries (1536–38), local conflict in England fell around former Benedictine manors relative to secular manors."
   paper_url: ""
   doi_url: ""
   page: "/papers/cross-and-sword/"
