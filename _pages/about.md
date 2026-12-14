@@ -33,3 +33,7 @@ I hold an MSc in Political Science and Political Economy from the <b>London Scho
 My research studies how institutions shape economic and political outcomes, with a strong focus on <b>Historical Political Economy</b>. I also investigate behavioral mechanisms through tools from microeconomics, behavioral economics, and experimental methods.<br><br>
 I hold the <b>Italian National Habilitation</b> for Full Professor (Scientific Area 13/A2).<br><br>
 I serve on the Editorial Board of <a href="https://www.nature.com/palcomms/editorialboard">Nature: Humanities and Social Sciences Communications</a> and on the Editorial Board of <a href="https://www.rivistalasocieta.it/"><i>La Società</i></a>.
+
+<h2 style="margin-top: 2rem;"><a href="{{ '/research-map/' | relative_url }}" style="color: inherit">research map</a></h2>
+
+{% include research_map.liquid compact=true %}
