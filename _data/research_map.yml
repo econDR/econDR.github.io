@@ -1,0 +1,265 @@
+# Research map (/research-map/ and the compact version on the home page).
+# Rendered by _includes/research_map.liquid.
+#
+# lines:    the recurring questions (metro lines). y = vertical position of the line in the drawing,
+#           from/to = where the line starts and ends (x coordinates, drawing is 1100 units wide).
+# zones:    the settings, from left to right (x0, x1 = horizontal extent).
+# stations: one per study. lines = the lines it belongs to (two or three lines = interchange).
+#           x = horizontal position; label = one or two short lines of text under/over the stop;
+#           pos = where the label goes: up / down for single-line stops, top / bottom / right / left
+#           for interchanges; status = published / wp (dashed stop); finding = one sentence shown
+#           in the card (leave empty to show only title and venue); url = link of the card.
+# essays:   secondary links shown under the map, outside the core.
+
+lines:
+  - id: trust
+    name: "Trust & cooperation"
+    question: "When do people cooperate, and why?"
+    y: 190
+    from: 45
+    to: 815
+  - id: dev
+    name: "Institutions & prosperity"
+    question: "Which rules and programs make people better off?"
+    y: 300
+    from: 300
+    to: 1055
+  - id: relig
+    name: "Religion & economics"
+    question: "How do religious institutions shape economic life?"
+    y: 410
+    from: 790
+    to: 975
+  - id: power
+    name: "Power & accountability"
+    question: "How is power checked, and what happens when it is not?"
+    y: 520
+    from: 540
+    to: 1055
+
+zones:
+  - name: "The lab"
+    method: "Behavioral experiments"
+    x0: 20
+    x1: 275
+  - name: "The field"
+    method: "Field and natural experiments"
+    x0: 275
+    x1: 515
+  - name: "The state"
+    method: "Cross-country evidence and theory"
+    x0: 515
+    x1: 765
+  - name: "History"
+    method: "Archives and the long run"
+    x0: 765
+    x1: 1080
+
+stations:
+  # The lab
+  - id: noise
+    lines: [trust]
+    x: 65
+    label: ["Noise &", "cooperation"]
+    pos: up
+    status: wp
+    title: "Noise and Cooperation in an Indefinitely Repeated Prisoner's Dilemma"
+    venue: "Work in progress, with M. A. Maggioni and C. Nardi"
+    finding: ""
+    url: "/papers/noise-and-cooperation/"
+  - id: anchoring
+    lines: [trust]
+    x: 125
+    label: ["Anchoring", "trust"]
+    pos: down
+    status: published
+    title: "Anchoring Trust. Order of Moves and Agent Behavior in Two Trust Games"
+    venue: "Economia Politica, 2026, with M. A. Maggioni"
+    finding: "Subjects who play trustor second anchor on the amount their partner just sent them: one in five copies it exactly. They trust more, and earn less."
+    url: "https://doi.org/10.1007/s40888-026-00420-6"
+  - id: ultimatum
+    lines: [trust]
+    x: 185
+    label: ["Ultimatum", "order of play"]
+    pos: up
+    status: published
+    title: "Putting Yourself in Someone Else's Shoes. Order of Play and Consistent Behavior in the Ultimatum Game"
+    venue: "Italian Economic Journal, 2026, with M. A. Maggioni"
+    finding: "Playing both roles of the Ultimatum Game, and the order in which they are played, shapes how consistent and fair people are."
+    url: "https://doi.org/10.1007/s40797-026-00388-z"
+  - id: robots
+    lines: [trust]
+    x: 245
+    label: ["Humans", "& robots"]
+    pos: down
+    status: published
+    title: "If it looks like a human and speaks like a human... Communication and cooperation in strategic Human-Robot Interactions"
+    venue: "Journal of Behavioral and Experimental Economics, 2023; follow-up in Cyberpsychology, Behavior, and Social Networking, 2024"
+    finding: "People cooperate more with robots that communicate and look human, and attribute mental states to robots that behave consistently."
+    url: "https://doi.org/10.1016/j.socec.2023.102011"
+
+  # The field
+  - id: bars
+    lines: [trust]
+    x: 320
+    label: ["Trust", "behind bars"]
+    pos: up
+    status: published
+    title: "Trust behind bars: Measuring change in inmates' prosocial preferences"
+    venue: "Journal of Economic Psychology, 2018; follow-up in J. of Community & Applied Social Psychology, 2025"
+    finding: "Rehabilitation programs measurably raise inmates' trust and prosocial behavior; participants in the GRIP program report meaningful socio-emotional change."
+    url: "https://doi.org/10.1016/j.joep.2017.12.003"
+  - id: goma
+    lines: [trust]
+    x: 390
+    label: ["Growing up", "in Goma"]
+    pos: down
+    status: published
+    title: "Growing up in Africa. Age and pro-social attitudes in primary schoolchildren in Goma (DRC)"
+    venue: "Rivista Internazionale di Scienze Sociali, 2017"
+    finding: ""
+    url: "/publications/"
+  - id: lost
+    lines: [trust]
+    x: 465
+    label: ["Lost in", "translation"]
+    pos: up
+    status: wp
+    title: "Lost in Translation? Linguistic Diversity and Performance in European Professional Football"
+    venue: "Working paper, with L. Cherici"
+    finding: "In Europe's four major football leagues, teams fielding more linguistically diverse line-ups earn fewer points and lower expected goals, especially in the second half of the season."
+    url: "/papers/lost-in-translation/"
+  - id: lies
+    lines: [dev]
+    x: 320
+    label: ["Clever", "little lies"]
+    pos: down
+    status: published
+    title: "Clever little lies. Math performance and cheating in primary schools in Congo"
+    venue: "Journal of Economic Behavior & Organization, 2020, with M. A. Maggioni"
+    finding: ""
+    url: "https://doi.org/10.1016/j.jebo.2019.12.021"
+  - id: sponsorship
+    lines: [dev]
+    x: 390
+    label: ["Child", "sponsorship"]
+    pos: up
+    status: published
+    title: "International Child Sponsorship Improves School Performance: Evidence from Goma (DRC)"
+    venue: "Journal of African Economies, 2022"
+    finding: "Children sponsored through an international program in Goma perform significantly better at school."
+    url: "https://doi.org/10.1093/jae/ejab007"
+  - id: tutoring
+    lines: [dev]
+    x: 465
+    label: ["High-dosage", "tutoring"]
+    pos: down
+    status: published
+    title: "Closing the income-achievement gap? Experimental evidence from high-dosage tutoring in Dutch primary education"
+    venue: "Economics of Education Review, 2023"
+    finding: "Intensive, well-designed tutoring significantly improves the outcomes of disadvantaged pupils."
+    url: "https://doi.org/10.1016/j.econedurev.2023.102383"
+
+  # The state
+  - id: food
+    lines: [dev]
+    x: 580
+    label: ["Food security", "& democracy"]
+    pos: up
+    status: published
+    title: "Food security and democracy: do inclusive institutions matter?"
+    venue: "Canadian Journal of Development Studies, 2018, with S. Balestri"
+    finding: "Across developing countries, democratic and inclusive institutions go hand in hand with better food security."
+    url: "https://doi.org/10.1080/02255189.2017.1382335"
+  - id: civilwars
+    lines: [power]
+    x: 570
+    label: ["State capacity", "& civil wars"]
+    pos: down
+    status: published
+    title: "Democracy, state capacity and civil wars: a new perspective"
+    venue: "Peace Economics, Peace Science and Public Policy, 2016; with R. Ricciuti, 2017"
+    finding: ""
+    url: "https://doi.org/10.1515/peps-2016-0029"
+  - id: media
+    lines: [power]
+    x: 630
+    label: ["Price of", "silence"]
+    pos: up
+    status: published
+    title: "The Price of Silence: Media Competition, Capture, and Electoral Accountability"
+    venue: "European Journal of Political Economy, 2021, with F. Trombetta"
+    finding: "When incumbents can buy the silence of news outlets, the structure of the media market decides how much information reaches voters, and how well elections discipline politicians."
+    url: "https://doi.org/10.1016/j.ejpoleco.2020.101939"
+  - id: democracy
+    lines: [dev, power]
+    x: 690
+    label: ["Democracy", "& growth"]
+    pos: right
+    status: published
+    title: "Does democracy cause growth? A meta-analysis (of 2000 regressions)"
+    venue: "European Journal of Political Economy, 2020, with M. Colagrossi and M. A. Maggioni"
+    finding: "Pooling more than 2,000 estimates, democracy has a positive but modest effect on growth, operating mostly through indirect channels such as human capital and economic freedom."
+    url: "https://doi.org/10.1016/j.ejpoleco.2019.101824"
+  - id: china
+    lines: [power]
+    x: 735
+    label: ["A taste of", "freedom?"]
+    pos: down
+    status: wp
+    title: "A Taste of Freedom? Commercial Reform and the Containment of Contention in China's Free Trade Zones"
+    venue: "Work in progress"
+    finding: "Ongoing work asks whether commercial liberalization in China's Free Trade Zones helps an autocratic state contain social contention."
+    url: "/papers/taste-of-freedom/"
+
+  # History
+  - id: monti
+    lines: [trust, dev, relig]
+    x: 815
+    label: ["Monti", "di Pietà"]
+    pos: top
+    status: wp
+    title: "Crediting the Poor: The Effect of Italian Monti di Pietà on Social Capital"
+    venue: "Working paper, with C. Marconi"
+    finding: "Franciscan preaching legitimized lending to the poor and drove the founding of the Monti di Pietà in 15th-century Italy, especially after natural disasters, with lasting effects on social capital."
+    url: "/papers/monti-di-pieta/"
+  - id: ora
+    lines: [dev, relig]
+    x: 895
+    label: ["Ora et", "guberna"]
+    pos: top
+    status: published
+    title: "Ora et Guberna. The Economic Impact of the Rule of St Benedict in Medieval England"
+    venue: "The Journal of Economic History, 2024, with F. Trombetta"
+    finding: "Monasteries following the Rule of St Benedict, with its emphasis on work, discipline, and careful administration, fostered better economic outcomes on the lands they managed."
+    url: "https://doi.org/10.1017/S0022050724000330"
+  - id: cross
+    lines: [relig, power]
+    x: 975
+    label: ["The cross &", "the sword"]
+    pos: bottom
+    status: wp
+    title: "The Cross and the Sword: Monastic Land, Jurisdictional Power, and Conflict in Medieval England"
+    venue: "Work in progress, with F. Trombetta"
+    finding: "After the Dissolution of the Monasteries (1536–38), local conflict in England fell around former Benedictine manors relative to secular manors."
+    url: "/papers/cross-and-sword/"
+  - id: feudal
+    lines: [dev, power]
+    x: 1045
+    label: ["Feudal", "Sicily"]
+    pos: top
+    status: wp
+    title: "The Feudal Origins of Economic Prosperity: Evidence from Medieval Sicily"
+    venue: "Working paper (SSRN), with L. Cherici, G. Merzoni and F. Trombetta"
+    finding: "Territories temporarily repossessed by the Crown suffered less rent extraction and fewer agency problems, and are more prosperous today."
+    url: "/papers/feudal-origins/"
+
+essays:
+  - title: "Taking care of work: The Economy of Francesco"
+    url: "https://doi.org/10.26350/000518_000077"
+  - title: "Inclusive institutions and economic development"
+    url: "https://doi.org/10.26350/dizdott_000018"
+  - title: "Economics and Catholic social thought"
+    url: "/publications/"
+  - title: "Crisis of democracy and participation"
+    url: "/publications/"

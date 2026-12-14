@@ -1,0 +1,243 @@
+{%- comment -%}
+  Research map. Data in _data/research_map.yml.
+  Usage: {% include research_map.liquid %}               full version (legend with questions, finding card, list, essays)
+         {% include research_map.liquid compact=true %}  home page version (stations link to the full page)
+{%- endcomment -%}
+{%- assign rm = site.data.research_map -%}
+{%- assign rm_page = '/research-map/' | relative_url -%}
+<div class="rmap{% if include.compact %} rmap-compact{% endif %}" data-base="{{ site.baseurl }}" data-page="{{ rm_page }}">
+  <div class="rmap-legend" role="group" aria-label="Research questions">
+    {%- for l in rm.lines %}
+      <button type="button" class="rmap-chip" aria-pressed="false" data-line="{{ l.id }}" style="--c: var(--rm-{{ l.id }})">
+        <span class="rmap-sw" aria-hidden="true"></span>{{ l.name }}
+        {%- unless include.compact %}<span class="rmap-q"> · {{ l.question }}</span>{% endunless -%}
+      </button>
+    {%- endfor %}
+  </div>
+
+  <div class="rmap-scroll">
+    <svg class="rmap-svg" viewBox="0 0 1100 655" role="group" aria-label="Map of research: studies placed by setting, from lab experiments to history, and connected by the questions they address"></svg>
+  </div>
+
+  {%- unless include.compact %}
+    <div class="rmap-card" aria-live="polite"></div>
+    <p class="rmap-hint">
+      Select a stop to read the main finding. Dashed stops are working papers. Select a line to follow one question.
+    </p>
+    {%- if rm.essays %}
+      <p class="rmap-hint">
+        Related essays:
+        {% for e in rm.essays -%}
+          {%- if e.url contains '://' %}{% assign eu = e.url %}{% else %}{% assign eu = e.url | relative_url %}{% endif -%}
+          <a href="{{ eu }}">{{ e.title }}</a>{% unless forloop.last %} · {% endunless %}
+        {%- endfor %}
+      </p>
+    {%- endif %}
+
+    <details class="rmap-list">
+      <summary>All studies on the map, by setting</summary>
+      {%- for z in rm.zones %}
+        <h3>{{ z.name }} <small>{{ z.method }}</small></h3>
+        <ul>
+          {%- for s in rm.stations %}
+            {%- if s.x >= z.x0 and s.x < z.x1 -%}
+              {%- if s.url contains '://' %}{% assign su = s.url %}{% else %}{% assign su = s.url | relative_url %}{% endif %}
+              <li id="rm-list-{{ s.id }}">
+                <a href="{{ su }}">{{ s.title }}</a>. {{ s.venue }}.{% if s.finding != '' %} {{ s.finding }}{% endif %}
+              </li>
+            {%- endif -%}
+          {%- endfor %}
+        </ul>
+      {%- endfor %}
+    </details>
+  {%- else %}
+    <p class="rmap-hint"><a href="{{ rm_page }}">Explore the research map →</a></p>
+  {%- endunless %}
+
+  <script type="application/json" class="rmap-data">
+    {{ rm | jsonify }}
+  </script>
+</div>
+
+{%- unless rmap_assets_loaded %}
+  {%- assign rmap_assets_loaded = true %}
+  <style>
+    .rmap {
+      --rm-trust: #1f6f8b;
+      --rm-dev: #a8620a;
+      --rm-relig: #6b4c9a;
+      --rm-power: #b23a48;
+      --rm-stop: var(--global-bg-color);
+      margin: 1rem 0 1.5rem;
+    }
+    html[data-theme="dark"] .rmap {
+      --rm-trust: #33a6c8;
+      --rm-dev: #e0a43a;
+      --rm-relig: #b39ddb;
+      --rm-power: #e8808a;
+    }
+    .rmap-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .rmap-chip {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font: inherit; font-size: 0.9rem; color: var(--global-text-color);
+      background: var(--global-box-bg-color); border: 1px solid var(--global-box-border-color);
+      border-radius: 999px; padding: 0.25rem 0.8rem 0.25rem 0.55rem; cursor: pointer; text-align: left;
+    }
+    .rmap-chip[aria-pressed="true"] { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
+    .rmap-chip:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 2px; }
+    .rmap-sw { flex: 0 0 22px; height: 6px; border-radius: 3px; background: var(--c); }
+    .rmap-q { color: var(--global-text-color-light); }
+    .rmap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .rmap-svg { display: block; width: 100%; min-width: 720px; height: auto; }
+    .rmap-svg .zbg { fill: var(--global-box-bg-color); }
+    .rmap-svg .zname { font-size: 19px; font-weight: 600; fill: var(--global-text-color); }
+    .rmap-svg .zmethod { font-size: 13.5px; fill: var(--global-text-color-light); }
+    .rmap-svg .ln { fill: none; stroke-width: 9; stroke-linecap: round; transition: opacity 0.2s; }
+    .rmap-svg .st { cursor: pointer; transition: opacity 0.2s; }
+    .rmap-svg .st circle { fill: var(--rm-stop); stroke-width: 4; }
+    .rmap-svg .st.wp circle { stroke-dasharray: 4 3; }
+    .rmap-svg .st .cap { fill: var(--rm-stop); stroke: var(--global-text-color); stroke-width: 3; }
+    .rmap-svg .st .ic { stroke-width: 3; }
+    .rmap-svg .st text { font-size: 14px; fill: var(--global-text-color); }
+    .rmap-svg .st:hover circle, .rmap-svg .st.sel circle { stroke-width: 6; }
+    .rmap-svg .st:hover .cap, .rmap-svg .st.sel .cap { stroke-width: 5; }
+    .rmap-svg .st.sel text { font-weight: 700; }
+    .rmap-svg .st:focus { outline: none; }
+    .rmap-svg .st:focus-visible .cap, .rmap-svg .st:focus-visible circle { stroke: var(--global-theme-color); stroke-width: 6; }
+    .rmap-svg .axis { stroke: var(--global-text-color-light); stroke-width: 1.5; }
+    .rmap-svg .axis-t { font-size: 14px; fill: var(--global-text-color-light); }
+    .rmap-svg.dim .ln:not(.on), .rmap-svg.dim .st:not(.on) { opacity: 0.15; }
+    .rmap-card {
+      background: var(--global-box-bg-color); border: 1px solid var(--global-box-border-color);
+      border-left: 6px solid var(--c, var(--global-theme-color)); border-radius: 8px;
+      padding: 0.8rem 1rem; margin-top: 0.8rem; max-width: 46rem;
+    }
+    .rmap-card:empty { display: none; }
+    .rmap-card .meta { color: var(--global-text-color-light); font-size: 0.85rem; }
+    .rmap-card .t { font-weight: 600; margin: 0.2rem 0 0.3rem; }
+    .rmap-hint { color: var(--global-text-color-light); font-size: 0.85rem; margin: 0.4rem 0 0; }
+    .rmap-list { margin-top: 1.2rem; }
+    .rmap-list summary { cursor: pointer; color: var(--global-theme-color); }
+    .rmap-list h3 { font-size: 1.05rem; margin-top: 1rem; }
+    .rmap-list h3 small { color: var(--global-text-color-light); font-weight: 400; }
+    .rmap-compact { margin-top: 0.5rem; }
+    @media (max-width: 576px) {
+      .rmap-q { display: none; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      var NS = "http://www.w3.org/2000/svg";
+      function mk(name, attrs, parent) {
+        var e = document.createElementNS(NS, name);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(e);
+        return e;
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function render(root) {
+        var data = JSON.parse(root.querySelector(".rmap-data").textContent);
+        var base = root.getAttribute("data-base") || "";
+        var page = root.getAttribute("data-page");
+        var compact = root.classList.contains("rmap-compact");
+        var svg = root.querySelector(".rmap-svg");
+        var card = root.querySelector(".rmap-card");
+        var Y = {}, NAME = {};
+        data.lines.forEach(function (l) { Y[l.id] = l.y; NAME[l.id] = l.name; });
+        function href(u) { return u.indexOf("://") > -1 ? u : base + u; }
+
+        data.zones.forEach(function (z, i) {
+          if (i % 2 === 0) mk("rect", { "class": "zbg", x: z.x0, y: 20, width: z.x1 - z.x0, height: 570, rx: 10 }, svg);
+          mk("text", { "class": "zname", x: z.x0 + 16, y: 52 }, svg).textContent = z.name;
+          mk("text", { "class": "zmethod", x: z.x0 + 16, y: 72 }, svg).textContent = z.method;
+        });
+        data.lines.forEach(function (l) {
+          mk("line", { "class": "ln", "data-lines": l.id, x1: l.from, x2: l.to, y1: l.y, y2: l.y, stroke: "var(--rm-" + l.id + ")" }, svg);
+        });
+
+        data.stations.forEach(function (s) {
+          var g = mk("g", {
+            "class": "st" + (s.status === "wp" ? " wp" : ""), tabindex: 0, role: "button",
+            "aria-label": s.title + (s.status === "wp" ? " (working paper)" : ""),
+            "data-id": s.id, "data-lines": s.lines.join(" ")
+          }, svg);
+          var ys = s.lines.map(function (l) { return Y[l]; });
+          var top = Math.min.apply(null, ys), bot = Math.max.apply(null, ys);
+          var labelX = s.x, labelY, anchor = "middle";
+          if (s.lines.length > 1) {
+            mk("rect", { "class": "cap", x: s.x - 12, y: top - 12, width: 24, height: bot - top + 24, rx: 12 }, g);
+            s.lines.forEach(function (l) { mk("circle", { "class": "ic", cx: s.x, cy: Y[l], r: 5, stroke: "var(--rm-" + l + ")" }, g); });
+            if (s.pos === "top") labelY = top - 40;
+            else if (s.pos === "bottom") labelY = bot + 34;
+            else {
+              labelY = (top + bot) / 2 - 4;
+              labelX = s.x + (s.pos === "left" ? -20 : 20);
+              anchor = s.pos === "left" ? "end" : "start";
+            }
+          } else {
+            mk("circle", { cx: s.x, cy: top, r: 9, stroke: "var(--rm-" + s.lines[0] + ")" }, g);
+            labelY = s.pos === "up" ? top - 37 : top + 30;
+          }
+          s.label.forEach(function (t, i) {
+            mk("text", { x: labelX, y: labelY + i * 16, "text-anchor": anchor }, g).textContent = t;
+          });
+        });
+
+        mk("line", { "class": "axis", x1: 40, x2: 1060, y1: 618, y2: 618 }, svg);
+        mk("path", { d: "M1062 618 l-10 -5 v10 z", fill: "var(--global-text-color-light)" }, svg);
+        mk("text", { "class": "axis-t", x: 40, y: 640 }, svg).textContent = "individuals, here and now";
+        mk("text", { "class": "axis-t", x: 1060, y: 640, "text-anchor": "end" }, svg).textContent = "societies, across centuries";
+
+        function show(id) {
+          var s = null;
+          data.stations.forEach(function (x) { if (x.id === id) s = x; });
+          if (!s) return;
+          if (compact) { window.location.href = page + "#" + id; return; }
+          svg.querySelectorAll(".st").forEach(function (g) { g.classList.toggle("sel", g.getAttribute("data-id") === id); });
+          card.style.setProperty("--c", "var(--rm-" + s.lines[0] + ")");
+          card.innerHTML =
+            '<div class="meta">' + s.lines.map(function (l) { return esc(NAME[l]); }).join(" · ") + "</div>" +
+            '<div class="t">' + esc(s.title) + "</div>" +
+            (s.finding ? "<div>" + esc(s.finding) + "</div>" : "") +
+            '<div class="meta" style="margin-top: 0.35rem">' + esc(s.venue) + ' · <a href="' + esc(href(s.url)) + '">read →</a></div>';
+        }
+
+        svg.querySelectorAll(".st").forEach(function (g) {
+          var id = g.getAttribute("data-id");
+          g.addEventListener("click", function () { show(id); });
+          g.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(id); }
+          });
+        });
+
+        var chips = root.querySelectorAll(".rmap-chip");
+        chips.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var on = b.getAttribute("aria-pressed") !== "true";
+            var line = b.getAttribute("data-line");
+            chips.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+            svg.classList.toggle("dim", on);
+            svg.querySelectorAll(".ln, .st").forEach(function (e) {
+              e.classList.toggle("on", on && e.getAttribute("data-lines").split(" ").indexOf(line) > -1);
+            });
+          });
+        });
+
+        if (!compact) {
+          var start = window.location.hash.replace("#", "");
+          var known = data.stations.some(function (x) { return x.id === start; });
+          show(known ? start : data.stations[1].id);
+        }
+      }
+
+      function init() { document.querySelectorAll(".rmap").forEach(render); }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+{%- endunless %}
