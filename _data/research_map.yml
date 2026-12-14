@@ -212,6 +212,17 @@ stations:
     finding: "Ongoing work asks whether commercial liberalization in China's Free Trade Zones helps an autocratic state contain social contention."
     url: "/papers/taste-of-freedom/"
 
+  - id: bcc
+    lines: [trust]
+    x: 650
+    label: ["Cooperative", "banks"]
+    pos: up
+    status: published
+    title: "Banche di Credito Cooperativo e capitale sociale: un'analisi empirica"
+    venue: "Book chapter (ECRA), 2023, with V. Rotondi; long-run follow-up from the Monti di Pietà to cooperative credit (ECRA), 2026, with C. Marconi"
+    finding: ""
+    url: "/publications/"
+
   # History
   - id: monti
     lines: [trust, dev, relig]
@@ -220,7 +231,7 @@ stations:
     pos: top
     status: wp
     title: "Crediting the Poor: The Effect of Italian Monti di Pietà on Social Capital"
-    venue: "Working paper, with C. Marconi"
+    venue: "Working paper, with C. Marconi; see also Cooperazione di Credito, 2026"
     finding: "Franciscan preaching legitimized lending to the poor and drove the founding of the Monti di Pietà in 15th-century Italy, especially after natural disasters, with lasting effects on social capital."
     url: "/papers/monti-di-pieta/"
   - id: ora
